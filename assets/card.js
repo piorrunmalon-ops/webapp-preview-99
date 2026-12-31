@@ -81,7 +81,7 @@ for (var key of params.keys()){
 
 const hashParams = new URLSearchParams(window.location.hash ? window.location.hash.substring(1) : '');
 const hashImage = hashParams.get('img');
-const imageUrl = data['image'] || localStorage.getItem('uploadedImage') || hashImage || localStorage.getItem('uploadedImageCompact');
+const imageUrl = data['img'] || data['image'] || localStorage.getItem('uploadedImage') || hashImage || localStorage.getItem('uploadedImageCompact');
 if (imageUrl) {
   document.querySelector(".id_own_image").style.backgroundImage = `url(${imageUrl})`;
   if (!localStorage.getItem('uploadedImage')) {
@@ -90,6 +90,44 @@ if (imageUrl) {
 }
 if (params.toString() && !localStorage.getItem('formData')) {
   try { localStorage.setItem('formData', JSON.stringify(data)); } catch (e) {}
+}
+
+// Allow tapping the photo frame on card.html to set/replace photo (especially handy in iOS Home Screen standalone mode)
+const photoHitbox = document.querySelector(".inset") || document.querySelector(".id_own_image");
+if (photoHitbox) {
+  photoHitbox.style.cursor = "pointer";
+  photoHitbox.addEventListener("click", () => {
+    const picker = document.createElement("input");
+    picker.type = "file";
+    picker.accept = "image/*";
+    picker.onchange = (ev) => {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const maxDim = 600;
+          let { width, height } = img;
+          if (width > maxDim || height > maxDim) {
+            const s = Math.min(maxDim / width, maxDim / height);
+            width = Math.round(width * s);
+            height = Math.round(height * s);
+          }
+          canvas.width = width;
+          canvas.height = height;
+          canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+          const finalUrl = canvas.toDataURL("image/jpeg", 0.85);
+          document.querySelector(".id_own_image").style.backgroundImage = `url(${finalUrl})`;
+          try { localStorage.setItem("uploadedImage", finalUrl); } catch (err) {}
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+    picker.click();
+  });
 }
 
 var birthday = data['birthday'] || '01.01.2000';

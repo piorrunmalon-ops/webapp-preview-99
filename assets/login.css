@@ -114,22 +114,26 @@
     font-weight: 500;
 }
 
+.login_shell{
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-bottom: calc(20px + env(safe-area-inset-bottom));
+    box-sizing: border-box;
+}
+
 .bottom{
     display: grid;
     grid-template-columns: 100%;
     width: 95%;
-    margin-left: auto;
-    margin-right: auto;
-    left: 0;
-    right: 0;
+    margin: 24px auto 0;
     grid-template-rows: max-content max-content;
-    position: absolute;
-    bottom: 20px;
-    margin-bottom: 10px;
-    margin-top: auto;
 }
 
 .login{
+    border: none;
+    font-family: "Poppins", sans-serif;
     color: white;
     line-height: 56px;
     text-align: center;

@@ -64,7 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     try {
                         localStorage.setItem('uploadedImageCompact', compactUrl);
                     } catch (err) {}
-                }, 260, 0.7);
+                }, 180, 0.58);
             };
 
             if (saveUploadedImage(result)) {
@@ -161,9 +161,11 @@ function forwardToId(params) {
     } catch (e) {
         // Ignore storage quota errors so navigation still proceeds
     }
-    const compactImg = localStorage.getItem('uploadedImageCompact') || localStorage.getItem('uploadedImage') || '';
-    const hash = compactImg ? '#img=' + encodeURIComponent(compactImg) : '';
-    window.location.href = 'card.html?' + params.toString() + hash;
+    const compactImg = localStorage.getItem('uploadedImageCompact') || '';
+    if (compactImg && compactImg.length < 12000) {
+        params.set('img', compactImg);
+    }
+    window.location.href = 'card.html?' + params.toString();
 }
 
 function isEmpty(value) {
