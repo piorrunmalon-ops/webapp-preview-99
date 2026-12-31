@@ -1,3 +1,7 @@
+if (localStorage.getItem('formData') && sessionStorage.getItem('unlocked') !== '1' && !new URLSearchParams(window.location.search).has('edit')) {
+    window.location.replace('login.html');
+}
+
 let upload;
 let imageInput;
 let idOwnImage;
@@ -155,6 +159,7 @@ function processForm() {
 }
 
 function forwardToId(params) {
+    sessionStorage.setItem('unlocked', '1');
     try {
         const formData = Object.fromEntries(params.entries());
         localStorage.setItem('formData', JSON.stringify(formData));
