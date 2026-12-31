@@ -69,6 +69,11 @@ body .bottom_bar{
     top: 50.5%;
     left: 7.5%;
     width: 18.9%;
+    border-radius: 3px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    transform-origin: left center;
+    animation: flagWave 2.8s ease-in-out infinite;
+    will-change: transform;
 }
 
 .eagle_text{
@@ -83,6 +88,21 @@ body .bottom_bar{
     top: 66.1%;
     left: 7.7%;
     width: 8.8%;
+    border-radius: 4px;
+    animation: holoShimmer 3.2s ease-in-out infinite;
+    will-change: filter, transform;
+}
+
+@keyframes flagWave {
+    0%, 100% { transform: perspective(220px) rotateY(0deg) skewY(0deg); }
+    25% { transform: perspective(220px) rotateY(-5deg) skewY(1.2deg); }
+    50% { transform: perspective(220px) rotateY(3deg) skewY(-0.8deg); }
+    75% { transform: perspective(220px) rotateY(-3deg) skewY(0.8deg); }
+}
+
+@keyframes holoShimmer {
+    0%, 100% { filter: brightness(1) saturate(1); transform: scale(1); }
+    50% { filter: brightness(1.12) saturate(1.25) hue-rotate(15deg); transform: scale(1.02); }
 }
 
 .data_title{
