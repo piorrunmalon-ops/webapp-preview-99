@@ -66,11 +66,10 @@ body .bottom_bar{
 
 .flag_video{
     position: absolute;
-    top: 49.5%;
-    left: 7.2%;
-    width: 19.5%;
-    height: auto;
-    pointer-events: none;
+    top: 50.5%;
+    left: 7.5%;
+    width: 18.9%;
+    filter: contrast(1.14) saturate(1.12);
 }
 
 .eagle_text{
@@ -85,39 +84,7 @@ body .bottom_bar{
     top: 66.1%;
     left: 7.7%;
     width: 8.8%;
-    overflow: hidden;
-    border-radius: 4px;
-    pointer-events: none;
-}
-
-.eagle_img{
-    width: 100%;
-    height: auto;
-    display: block;
-    filter: brightness(1.38) contrast(0.95);
-    image-rendering: high-quality;
-}
-
-.eagle_shine{
-    position: absolute;
-    inset: -20%;
-    background: linear-gradient(
-        115deg,
-        rgba(255, 255, 255, 0) 25%,
-        rgba(180, 235, 255, 0.45) 45%,
-        rgba(255, 255, 255, 0.65) 50%,
-        rgba(255, 210, 240, 0.35) 55%,
-        rgba(255, 255, 255, 0) 75%
-    );
-    transform: translateX(-100%);
-    animation: eagleHoloShine 3.2s ease-in-out infinite;
-    will-change: transform;
-    pointer-events: none;
-}
-
-@keyframes eagleHoloShine {
-    0% { transform: translateX(-110%); }
-    50%, 100% { transform: translateX(110%); }
+    filter: contrast(1.15) brightness(1.02);
 }
 
 @keyframes flagWave {
