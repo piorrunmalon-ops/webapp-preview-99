@@ -1,0 +1,321 @@
+
+.login_title{
+    font-weight: 700;
+    font-size: 23px;
+    margin-top: 45px;
+    text-align: center;
+}
+
+.password_box{
+    width: 97%;
+    margin-top: 20px;
+    height: auto;
+    padding-bottom: 18px;
+    background-color: #1f2326;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+    border-radius: 15px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.password_grid{
+    display: grid;
+    grid-template-columns: 100%;
+    grid-auto-flow: row;
+    grid-auto-rows: max-content;
+    height: max-content;
+    width: 92%;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: auto;
+    margin-bottom: auto;
+}
+
+.password_text{
+    width: 100%;
+    text-align: left;
+    font-size: 15px;
+    opacity: 0.7;
+    margin-top: 20px;
+    margin-bottom: 2px;
+}
+
+.input_holder{
+    position: relative;
+}
+
+.eye{
+    background-image: url('images/logo.png');
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    margin-top: auto;
+    margin-bottom: auto;
+    right: 20px;
+    width: 25px;
+    height: 25px;
+    background-size: 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.eye_close{
+    background-image: url('images/klucz.png');
+}
+
+.password_input{
+    width: 100%;
+    height: 60px;
+    border-radius: 10px;
+    outline: none;
+    background-color: #111218;
+    color: white;
+    border: 1px solid #3a4149;
+    padding: 15px 48px 15px 15px;
+    font-size: 16px;
+    box-sizing: border-box;
+    transition: border-color 200ms;
+}
+
+.password_input:focus{
+    border: 2px solid var(--text);
+    caret-color: var(--text);
+    display: block;
+}
+
+.login_error{
+    display: none;
+    color: #ef4444;
+    font-size: 13px;
+    margin: 6px 0 0 2px;
+}
+
+.login_error.visible{
+    display: block;
+}
+
+.password_box.shake{
+    animation: shake 350ms ease;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+}
+
+.forgot_password{
+    color: var(--text);
+    font-size: 15px;
+    margin-top: 17px;
+    margin-right: auto;
+    margin-left: 2px;
+    font-weight: 500;
+}
+
+.bottom{
+    display: grid;
+    grid-template-columns: 100%;
+    width: 95%;
+    margin-left: auto;
+    margin-right: auto;
+    left: 0;
+    right: 0;
+    grid-template-rows: max-content max-content;
+    position: absolute;
+    bottom: 20px;
+    margin-bottom: 10px;
+    margin-top: auto;
+}
+
+.login{
+    color: white;
+    line-height: 56px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 20px;
+    width: 100%;
+    background-color: #024b97;
+    height: 56px;
+    border-radius: 40px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: transform 150ms ease, opacity 150ms ease;
+}
+
+.login:active, .faceid_btn:active{
+    transform: scale(0.97);
+    opacity: 0.9;
+}
+
+.faceid_btn{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    height: 52px;
+    border-radius: 40px;
+    border: 1px solid #4aa2fc;
+    background-color: rgba(74, 162, 252, 0.12);
+    color: #4aa2fc;
+    font-size: 17px;
+    font-weight: 600;
+    font-family: "Poppins", sans-serif;
+    cursor: pointer;
+    margin-bottom: 20px;
+    transition: transform 150ms ease, background-color 150ms ease;
+}
+
+.faceid_overlay{
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.faceid_overlay.active{
+    display: flex;
+    animation: fadeIn 200ms ease;
+}
+
+.faceid_modal{
+    background: #1f2326;
+    border-radius: 22px;
+    padding: 32px 28px;
+    width: 240px;
+    text-align: center;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+
+.faceid_ring{
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    border: 3px solid rgba(74, 162, 252, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: facePulse 1s ease-in-out infinite;
+}
+
+.faceid_ring.verified{
+    border-color: #22c55e;
+    animation: none;
+}
+
+.faceid_status{
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+}
+
+@keyframes facePulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(74, 162, 252, 0.45); }
+    50% { transform: scale(1.06); box-shadow: 0 0 0 14px rgba(74, 162, 252, 0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.data{
+    height: max-content;
+    width: 95%;
+    margin-left: auto;
+    margin-right: auto;
+    display: grid;
+    grid-template-columns: 80px 100px calc(100% - 180px);
+    grid-template-rows: max-content;
+}
+
+.logo_text{
+    margin-top: auto;
+    margin-bottom: auto;
+    height: max-content;
+    margin-left: 10px;
+    font-weight: 600;
+    font-size: 30px;
+}
+
+.welcome{
+    font-weight: 700;
+    font-size: 38px;
+    margin-top: auto;
+    margin-bottom: auto;
+    height: max-content;
+    margin-top: 25px;
+}
+
+.background{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background-color: #111218;
+    opacity: 0.25;
+    background-image: url('images/odcisk.png');
+    background-size: 105%;
+    background-position: center;
+}
+
+.login_text{
+    margin-top: auto;
+    margin-bottom: auto;
+    height: max-content;
+    opacity: 0.8;
+    font-size: 22px;
+}
+
+.top_grid{
+    margin-top: 60px;
+    display: grid;
+    grid-template-columns: max-content max-content;
+    grid-template-rows: 100%;
+    height: max-content;
+    width: 97%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.top_text{
+    display: grid;
+    grid-template-columns: 100%;
+    width: 97%;
+    height: max-content;
+    margin-left: auto;
+    margin-right: auto;
+    grid-template-rows: max-content max-content;
+    margin-bottom: 5px;
+}
+
+.logo{
+    width: 55px;
+}
+
+.logo_other{
+    height: 38px;
+    margin-left: 0px;
+    margin-top: auto;
+    margin-bottom: auto;
+}
+
+.version{
+    margin-right: 0px;
+    opacity: 0.5;
+    font-size: 11px;
+    height: max-content;
+    margin-top: auto;
+    margin-bottom: auto;
+    width: max-content;
+    margin-left: auto;
+}
