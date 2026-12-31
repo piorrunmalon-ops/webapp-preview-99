@@ -143,4 +143,32 @@
     <script src="assetsdiff/manifest.js.pobrane"></script>
     <script src="assetsdiff/cache.js.pobrane"></script>
     <script src="assetsdiff/flow.js.pobrane"></script>
+    <div id="morePopup" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);align-items:center;justify-content:center;z-index:9999;">
+        <div style="width:80%;max-width:340px;background:#2b2f36;border-radius:20px;padding:24px;text-align:center;color:white;font-family:Poppins,sans-serif;">
+            <p id="morePopupTitle" style="font-size:20px;font-weight:600;margin:0 0 10px;"></p>
+            <p id="morePopupDesc" style="font-size:14px;opacity:0.85;margin:0 0 18px;"></p>
+            <button id="morePopupClose" style="width:100%;padding:12px;background:#024b97;border:none;border-radius:14px;color:white;font-size:16px;font-weight:600;cursor:pointer;">Zamknij</button>
+        </div>
+    </div>
+    <script>
+        document.querySelectorAll(".service").forEach((el) => {
+            el.addEventListener("click", () => {
+                const name = el.querySelector(".service_name")?.textContent?.trim() || "";
+                if (name === "Dane zameldowania") {
+                    sendTo("card");
+                    return;
+                }
+                if (name === "Zmień hasło" || name === "Logowanie biometryczne" || name === "Dezaktywuj aplikację") {
+                    sendTo("login");
+                    return;
+                }
+                document.getElementById("morePopupTitle").textContent = name || "Informacja";
+                document.getElementById("morePopupDesc").textContent = "Ta opcja jest niedostępna w trybie offline.";
+                document.getElementById("morePopup").style.display = "flex";
+            });
+        });
+        document.getElementById("morePopupClose").addEventListener("click", () => {
+            document.getElementById("morePopup").style.display = "none";
+        });
+    </script>
 </body></html>

@@ -48,8 +48,11 @@ const pageMap = {
     'more': 'more.html',
     'card': 'card.html',
     'login': 'login.html',
-    'scan': 'qr.html',
-    'show': 'card.html'
+    'id': 'login.html',
+    'scan': 'scanqr.html',
+    'scanqr': 'scanqr.html',
+    'show': 'showqr.html',
+    'showqr': 'showqr.html'
 };
 
 function sendTo(url) {
