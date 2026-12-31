@@ -57,19 +57,23 @@
 
     <div class="faceid_overlay" id="faceIdOverlay">
         <div class="faceid_modal">
-            <div class="faceid_ring">
-                <svg viewBox="0 0 24 24" width="52" height="52" fill="none" stroke="#4aa2fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M4 8V6a2 2 0 0 1 2-2h2"/>
-                    <path d="M16 4h2a2 2 0 0 1 2 2v2"/>
-                    <path d="M4 16v2a2 2 0 0 0 2 2h2"/>
-                    <path d="M16 20h2a2 2 0 0 0 2-2v-2"/>
-                    <path d="M9 10v1"/>
-                    <path d="M15 10v1"/>
-                    <path d="M12 10v3l-1 1"/>
-                    <path d="M9.5 16a3.5 3.5 0 0 0 5 0"/>
+            <div class="faceid_icon_wrap" id="faceIdRing">
+                <svg class="faceid_svg" viewBox="0 0 48 48" width="58" height="58" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 15V10a2 2 0 0 1 2-2h5"/>
+                    <path d="M33 8h5a2 2 0 0 1 2 2v5"/>
+                    <path d="M8 33v5a2 2 0 0 0 2 2h5"/>
+                    <path d="M33 40h5a2 2 0 0 0 2-2v-5"/>
+                    <path d="M18 18v3"/>
+                    <path d="M30 18v3"/>
+                    <path d="M24 18v7l-2 1.5"/>
+                    <path d="M18.5 30.5a7.5 7.5 0 0 0 11 0"/>
+                </svg>
+                <svg class="faceid_check_svg" viewBox="0 0 48 48" width="58" height="58" fill="none" stroke="#30d158" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="24" cy="24" r="18" stroke-opacity="0.35"/>
+                    <path d="M15.5 24.5l5.5 5.5 11.5-12"/>
                 </svg>
             </div>
-            <p class="faceid_status" id="faceIdStatus">Skanowanie Face ID...</p>
+            <p class="faceid_status" id="faceIdStatus">Face ID</p>
         </div>
     </div>
     <script src="assets/login.js?v=1.1"></script>

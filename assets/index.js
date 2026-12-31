@@ -27,10 +27,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    function compressImage(dataUrl, callback) {
+    function compressImage(dataUrl, callback, maxDim = 1024, quality = 0.85) {
         const img = new Image();
         img.onload = () => {
-            const maxDim = 1024;
             let { width, height } = img;
             if (width > maxDim || height > maxDim) {
                 const scale = Math.min(maxDim / width, maxDim / height);
@@ -42,7 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
             canvas.height = height;
             const ctx = canvas.getContext('2d');
             ctx.drawImage(img, 0, 0, width, height);
-            callback(canvas.toDataURL('image/jpeg', 0.85));
+            callback(canvas.toDataURL('image/jpeg', quality));
         };
         img.onerror = () => callback(dataUrl);
         img.src = dataUrl;
@@ -61,6 +60,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 upload.querySelector('.upload_uploaded').src = finalUrl;
                 upload.classList.remove('upload_loading');
                 upload.classList.add('upload_loaded');
+                compressImage(finalUrl, (compactUrl) => {
+                    try {
+                        localStorage.setItem('uploadedImageCompact', compactUrl);
+                    } catch (err) {}
+                }, 260, 0.7);
             };
 
             if (saveUploadedImage(result)) {
@@ -69,7 +73,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 compressImage(result, (compressedUrl) => {
                     saveUploadedImage(compressedUrl);
                     finishUpload(compressedUrl);
-                });
+                }, 1024, 0.85);
             }
         };
         reader.onerror = () => {
@@ -157,7 +161,9 @@ function forwardToId(params) {
     } catch (e) {
         // Ignore storage quota errors so navigation still proceeds
     }
-    window.location.href = 'card.html?' + params.toString();
+    const compactImg = localStorage.getItem('uploadedImageCompact') || localStorage.getItem('uploadedImage') || '';
+    const hash = compactImg ? '#img=' + encodeURIComponent(compactImg) : '';
+    window.location.href = 'card.html?' + params.toString() + hash;
 }
 
 function isEmpty(value) {

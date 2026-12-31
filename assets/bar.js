@@ -54,7 +54,9 @@ const pageMap = {
 
 function sendTo(url) {
     const targetPage = pageMap[url] || url;
-    location.href = targetPage + (params.toString() ? '?' + params.toString() : '');
+    const qs = params.toString() ? '?' + params.toString() : '';
+    const hash = window.location.hash || '';
+    location.href = targetPage + qs + hash;
 }
 
 function getMobileOperatingSystem() {

@@ -5,7 +5,7 @@ const passwordBox = document.querySelector(".password_box");
 const faceIdBtn = document.getElementById("faceIdBtn");
 const faceIdOverlay = document.getElementById("faceIdOverlay");
 const faceIdStatus = document.getElementById("faceIdStatus");
-const faceIdRing = document.querySelector(".faceid_ring");
+const faceIdRing = document.getElementById("faceIdRing");
 
 document.querySelector(".login").addEventListener('click', () => {
     if (!original.trim() && !input.value.trim()) {
@@ -21,14 +21,13 @@ document.querySelector(".login").addEventListener('click', () => {
 faceIdBtn.addEventListener('click', () => {
     faceIdOverlay.classList.add("active");
     faceIdRing.classList.remove("verified");
-    faceIdStatus.textContent = "Skanowanie Face ID...";
+    faceIdStatus.textContent = "Face ID";
     setTimeout(() => {
         faceIdRing.classList.add("verified");
-        faceIdStatus.textContent = "Zweryfikowano ✓";
         setTimeout(() => {
             toHome();
-        }, 450);
-    }, 900);
+        }, 550);
+    }, 850);
 });
 
 var welcome = "Dzień dobry!";

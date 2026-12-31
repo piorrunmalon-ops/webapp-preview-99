@@ -1,8 +1,8 @@
 let webManifest = {
-    "name": "",
-    "short_name": "",
-    "theme_color": "#f5f6fb",
-    "background_color": "#f5f6fb",
+    "name": "mObywatel",
+    "short_name": "mObywatel",
+    "theme_color": "#111218",
+    "background_color": "#111218",
     "display": "standalone"
 };
 

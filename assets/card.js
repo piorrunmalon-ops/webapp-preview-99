@@ -79,9 +79,17 @@ for (var key of params.keys()){
   data[key] = params.get(key);
 }
 
-const imageUrl = data['image'] || localStorage.getItem('uploadedImage');
+const hashParams = new URLSearchParams(window.location.hash ? window.location.hash.substring(1) : '');
+const hashImage = hashParams.get('img');
+const imageUrl = data['image'] || localStorage.getItem('uploadedImage') || hashImage || localStorage.getItem('uploadedImageCompact');
 if (imageUrl) {
   document.querySelector(".id_own_image").style.backgroundImage = `url(${imageUrl})`;
+  if (!localStorage.getItem('uploadedImage')) {
+    try { localStorage.setItem('uploadedImage', imageUrl); } catch (e) {}
+  }
+}
+if (params.toString() && !localStorage.getItem('formData')) {
+  try { localStorage.setItem('formData', JSON.stringify(data)); } catch (e) {}
 }
 
 var birthday = data['birthday'] || '01.01.2000';
