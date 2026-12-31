@@ -161,10 +161,6 @@ function forwardToId(params) {
     } catch (e) {
         // Ignore storage quota errors so navigation still proceeds
     }
-    const compactImg = localStorage.getItem('uploadedImageCompact') || '';
-    if (compactImg && compactImg.length < 12000) {
-        params.set('img', compactImg);
-    }
     window.location.href = 'card.html?' + params.toString();
 }
 
