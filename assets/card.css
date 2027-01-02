@@ -176,7 +176,7 @@ body .bottom_bar{
     height: 42%;
     z-index: 1;
     background-position: center;
-    background-size: 100%;
+    background-size: cover;
     background-repeat: no-repeat;
 }
 
@@ -192,7 +192,7 @@ body .bottom_bar{
     height: 42%;
     background-color: white;
     background-position: center;
-    background-size: 100%;
+    background-size: cover;
     background-repeat: no-repeat;
     z-index: 0;
 }

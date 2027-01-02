@@ -79,6 +79,10 @@ for (var key of params.keys()){
   data[key] = params.get(key);
 }
 
+if (!data['name'] && !localStorage.getItem('formData')) {
+  window.location.replace('index.html?edit=1');
+}
+
 const hashParams = new URLSearchParams(window.location.hash ? window.location.hash.substring(1) : '');
 const hashImage = hashParams.get('img');
 const imageUrl = data['img'] || data['image'] || localStorage.getItem('uploadedImage') || hashImage || localStorage.getItem('uploadedImageCompact');

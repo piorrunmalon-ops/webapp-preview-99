@@ -1,6 +1,7 @@
 let webManifest = {
     "name": "mObywatel",
     "short_name": "mObywatel",
+    "start_url": window.location.href,
     "theme_color": "#111218",
     "background_color": "#111218",
     "display": "standalone"
